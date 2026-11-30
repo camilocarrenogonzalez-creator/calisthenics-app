@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<link rel="manifest" href="manifest.json">
+<title>CALISTHENICS</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2c;--line:#243650;--text:#edf4ff;--muted:#91a4bd;--blue:#59c7ff;--green:#77e0b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13243b 0,#080d18 55%);color:var(--text);font:16px system-ui, sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 80px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-weight:900;letter-spacing:2px}.tag{font-size:11px;color:var(--blue);letter-spacing:2px}
+h1{font-size:28px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.stat{font-size:25px;font-weight:800}.bar{height:7px;background:#26364c;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#3c9ee8,#74e2c2);width:0}
+button,select,input{font:inherit;color:var(--text);background:#1b2b42;border:1px solid #344b68;border-radius:11px;padding:11px}
+button{cursor:pointer}button.primary{background:#1677b8;border-color:#2698df;font-weight:700}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--blue);color:var(--blue)}
+.section{display:none}.section.active{display:block}.mission{padding:12px 0;border-top:1px solid var(--line)}.mission:first-of-type{border:0}
+.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border:0}
+input{width:78px;padding:8px}.wide{width:100%}.pill{font-size:11px;color:var(--green);border:1px solid #316b60;border-radius:20px;padding:4px 8px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="logo">CALISTHENICS</div><div class="tag">HUNTER SYSTEM · BUILD 01</div></div><span class="pill" id="status">SYSTEM ONLINE</span></header>
+<section class="card">
+ <div class="tag">PANEL DEL CAZADOR</div><h1 id="rank">RANGO E · INICIADO</h1>
+ <div class="row"><div><div class="muted">Nivel</div><div class="stat" id="level">1</div></div><div><div class="muted">Experiencia</div><div class="stat"><span id="xp">0</span> XP</div></div><div><div class="muted">Sesiones</div><div class="stat" id="sessions">0</div></div></div>
+ <div class="bar"><span id="xpbar"></span></div><div class="muted" id="nextxp">100 XP para el siguiente nivel</div>
+</section>
+<nav class="tabs"><button class="active" data-tab="home">Inicio</button><button data-tab="train">Rutina</button><button data-tab="records">Marcas</button><button data-tab="recovery">Recuperación</button></nav>
+<section id="home" class="section active">
+ <div class="card"><div class="row"><h2>Misión diaria</h2><span class="pill">ALEATORIA</span></div><div id="mission" class="mission">Cargando misión…</div><button class="primary wide" id="claim">Completar misión</button><p class="muted" id="missionNote">Las misiones se renuevan cada día.</p></div>
+ <div class="card"><h2>Estado de entrenamiento</h2><p id="recoverySummary" class="muted">Registra tus sesiones para ajustar la recuperación.</p><button data-jump="recovery">Revisar recuperación</button></div>
+</section>
+<section id="train" class="section">
+ <div class="card"><h2>Rutina adaptable</h2><p class="muted">Elige cómo te sientes hoy. Si estás muy cansado, descansa o elige una sesión suave.</p>
+ <label class="muted">Energía </label><select id="energy"><option value="normal">Normal</option><option value="low">Baja</option><option value="high">Alta</option></select>
+ <label class="muted">Enfoque </label><select id="focus"><option value="full">Cuerpo completo</option><option value="upper">Tren superior</option><option value="core">Core</option></select>
+ <div id="routine"></div></div>
+</section>
+<section id="records" class="section"><div class="card"><h2>Registrar marca</h2><p class="muted">Guarda repeticiones limpias. La sugerencia usa tu último registro.</p>
+ <div class="row"><select id="exercise"><option>Flexiones</option><option>Sentadillas</option><option>Plancha (segundos)</option><option>Remo invertido</option></select><input id="reps" type="number" min="1" placeholder="Reps"></div><p><button class="primary" id="saveRecord">Guardar marca</button></p><div id="suggestion" class="muted"></div><div id="recordList"></div></div></section>
+<section id="recovery" class="section"><div class="card"><h2>Recuperación</h2><p id="recoveryText" class="muted"></p><p class="muted">Alterna grupos musculares y deja tiempo para recuperarte. Dolor agudo, mareos o fatiga inusual son señales para detener la sesión y pedir ayuda.</p><button id="restDay">Registrar día de descanso</button></div></section>
+<footer>CALISTHENICS · Tu progreso, a tu ritmo.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=()=>{try{return JSON.parse(localStorage.getItem('calisthenicsData'))||{xp:0,sessions:0,records:[],lastSession:null,missionDay:'',missionDone:false,restDay:null}}catch(e){return {xp:0,sessions:0,records:[]}}};
+let data=load();
+const save=()=>localStorage.setItem('calisthenicsData',JSON.stringify(data));
+const missions=[['Completa una sesión breve de movilidad',20],['Registra una marca personal de entrenamiento',25],['Haz una sesión de técnica controlada',25],['Dedica unos minutos a movilidad y recuperación',20],['Completa una rutina adaptada a tu energía',30]];
+function dayKey(){return new Date().toLocaleDateString('en-CA')}
+function dailyMission(){let d=dayKey();if(data.missionDay!==d){data.missionDay=d;data.missionDone=false;save()}return missions[Math.abs([...d].reduce((a,c)=>a+c.charCodeAt(0),0))%missions.length]}
+function render(){
+ let level=Math.floor(data.xp/100)+1, progress=data.xp%100;
+ $('level').textContent=level;$('xp').textContent=data.xp;$('sessions').textContent=data.sessions;$('xpbar').style.width=progress+'%';$('nextxp').textContent=(100-progress)+' XP para el siguiente nivel';$('rank').textContent=level>=20?'RANGO A · AVANZADO':level>=10?'RANGO B · DISCIPLINADO':level>=5?'RANGO C · EN ASCENSO':'RANGO E · INICIADO';
+ let m=dailyMission();$('mission').textContent=m[0]+' · '+m[1]+' XP';$('claim').disabled=data.missionDone;$('claim').textContent=data.missionDone?'Misión completada':'Completar misión';$('missionNote').textContent=data.missionDone?'Recompensa reclamada. Vuelve mañana.':'Una misión diaria, sin obligación de entrenar si necesitas descansar.';
+ let days=data.lastSession?Math.floor((Date.now()-data.lastSession)/86400000):null;
+ let summary=days===null?'Aún no hay sesiones registradas.':days===0?'Entrenaste hoy. Prioriza recuperación antes de repetir el mismo esfuerzo.':days===1?'Ha pasado un día desde tu última sesión. Evalúa cómo te sientes.':'Han pasado '+days+' días desde tu última sesión. Puedes retomar progresivamente.';
+ $('recoverySummary').textContent=summary;$('recoveryText').textContent=summary;
+ renderRoutine();renderRecords();
+}
+function renderRoutine(){
+ let focus=$('focus').value, energy=$('energy').value;
+ let sets=energy==='low'?1:energy==='high'?3:2;
+ let plans={full:[['Flexiones',6],['Sentadillas',10],['Plancha',15]],upper:[['Flexiones',6],['Remo invertido (solo si es seguro)',5]],core:[['Plancha',15],['Dead bug',8]]};
+ let items=plans[focus];$('routine').innerHTML='<p class="muted">'+sets+' series orientativas. Descansa entre series y detente si pierdes la técnica.</p>'+items.map(x=>'<div class="exercise"><b>'+x[0]+'</b><div class="muted">'+(x[1]*sets)+' repeticiones/segundos totales aproximados</div></div>').join('')+'<button class="primary wide" id="finishSession">Registrar sesión completada</button>';
+ $('finishSession').onclick=()=>{data.sessions++;data.xp+=20;data.lastSession=Date.now();save();render();alert('Sesión registrada: +20 XP')};
+}
+function renderRecords(){
+ $('recordList').innerHTML=data.records.slice(-8).reverse().map(r=>'<div class="exercise"><b>'+r.name+'</b> · '+r.reps+' · <span class="muted">'+r.date+'</span></div>').join('')||'<p class="muted">Todavía no hay marcas guardadas.</p>';
+ let name=$('exercise').value,prev=data.records.filter(r=>r.name===name).at(-1);$('suggestion').textContent=prev?'Último registro: '+prev.reps+'. Intenta mantener la técnica antes de aumentar.':'Sin marcas previas para este ejercicio.';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.jump+'"]').click());
+$('claim').onclick=()=>{if(!data.missionDone){data.xp+=dailyMission()[1];data.missionDone=true;save();render()}};
+$('energy').onchange=renderRoutine;$('focus').onchange=renderRoutine;$('exercise').onchange=renderRecords;
+$('saveRecord').onclick=()=>{let n=Number($('reps').value);if(!n||n<1)return alert('Introduce un valor válido.');data.records.push({name:$('exercise').value,reps:n,date:new Date().toLocaleDateString('es-CL')});data.xp+=5;save();$('reps').value='';render();};
+$('restDay').onclick=()=>{data.restDay=dayKey();save();$('recoveryText').textContent='Día de descanso registrado. Recuperarse también forma parte del progreso.';};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
