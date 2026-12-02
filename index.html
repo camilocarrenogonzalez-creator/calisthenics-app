@@ -5,80 +5,128 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <link rel="manifest" href="manifest.json">
-<title>CALISTHENICS</title>
+<title>CALISTHENICS · Build 02</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#111b2c;--line:#243650;--text:#edf4ff;--muted:#91a4bd;--blue:#59c7ff;--green:#77e0b5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13243b 0,#080d18 55%);color:var(--text);font:16px system-ui, sans-serif}
-main{max-width:760px;margin:auto;padding:22px 16px 80px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.logo{font-weight:900;letter-spacing:2px}.tag{font-size:11px;color:var(--blue);letter-spacing:2px}
-h1{font-size:28px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2c;--line:#243650;--text:#edf4ff;--muted:#91a4bd;--blue:#59c7ff;--green:#77e0b5;--amber:#f3c875}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13243b 0,#080d18 55%);color:var(--text);font:16px system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:22px 16px 80px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.logo{font-weight:900;letter-spacing:2px}.tag{font-size:11px;color:var(--blue);letter-spacing:2px}
+h1{font-size:27px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:12px 0 6px}.muted{color:var(--muted);font-size:13px}
 .card{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
-.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.stat{font-size:25px;font-weight:800}.bar{height:7px;background:#26364c;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#3c9ee8,#74e2c2);width:0}
-button,select,input{font:inherit;color:var(--text);background:#1b2b42;border:1px solid #344b68;border-radius:11px;padding:11px}
-button{cursor:pointer}button.primary{background:#1677b8;border-color:#2698df;font-weight:700}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--blue);color:var(--blue)}
-.section{display:none}.section.active{display:block}.mission{padding:12px 0;border-top:1px solid var(--line)}.mission:first-of-type{border:0}
-.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border:0}
-input{width:78px;padding:8px}.wide{width:100%}.pill{font-size:11px;color:var(--green);border:1px solid #316b60;border-radius:20px;padding:4px 8px}
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.stat{font-size:25px;font-weight:800}.bar{height:7px;background:#26364c;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#3c9ee8,#74e2c2);width:0}
+button,select,input{font:inherit;color:var(--text);background:#1b2b42;border:1px solid #344b68;border-radius:11px;padding:10px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:#1677b8;border-color:#2698df;font-weight:700}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--blue);color:var(--blue)}
+.section{display:none}.section.active{display:block}.mission{padding:12px 0;border-top:1px solid var(--line)}.exercise{padding:13px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border:0}
+input{width:100%;min-width:0}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:110px}.wide{width:100%}.pill{font-size:11px;color:var(--green);border:1px solid #316b60;border-radius:20px;padding:4px 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.exercise small{display:block;color:var(--muted);margin-top:4px}.exercise-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.exercise-controls input{max-width:95px}.notice{border-left:3px solid var(--amber);padding:9px 12px;background:#1a2634;border-radius:8px;color:#d8e4f2;font-size:12px}.good{color:var(--green)}.history-item{border-top:1px solid var(--line);padding:10px 0}.small{font-size:12px}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 </style>
 </head>
 <body><main>
-<header class="top"><div><div class="logo">CALISTHENICS</div><div class="tag">HUNTER SYSTEM · BUILD 01</div></div><span class="pill" id="status">SYSTEM ONLINE</span></header>
+<header class="top"><div><div class="logo">CALISTHENICS</div><div class="tag">HUNTER SYSTEM · BUILD 02</div></div><span class="pill">SYSTEM ONLINE</span></header>
 <section class="card">
  <div class="tag">PANEL DEL CAZADOR</div><h1 id="rank">RANGO E · INICIADO</h1>
  <div class="row"><div><div class="muted">Nivel</div><div class="stat" id="level">1</div></div><div><div class="muted">Experiencia</div><div class="stat"><span id="xp">0</span> XP</div></div><div><div class="muted">Sesiones</div><div class="stat" id="sessions">0</div></div></div>
  <div class="bar"><span id="xpbar"></span></div><div class="muted" id="nextxp">100 XP para el siguiente nivel</div>
 </section>
-<nav class="tabs"><button class="active" data-tab="home">Inicio</button><button data-tab="train">Rutina</button><button data-tab="records">Marcas</button><button data-tab="recovery">Recuperación</button></nav>
+<nav class="tabs">
+<button class="active" data-tab="home">Inicio</button><button data-tab="train">Rutina</button><button data-tab="records">Marcas</button><button data-tab="weekly">Registro semanal</button><button data-tab="recovery">Recuperación</button>
+</nav>
 <section id="home" class="section active">
- <div class="card"><div class="row"><h2>Misión diaria</h2><span class="pill">ALEATORIA</span></div><div id="mission" class="mission">Cargando misión…</div><button class="primary wide" id="claim">Completar misión</button><p class="muted" id="missionNote">Las misiones se renuevan cada día.</p></div>
+ <div class="card"><div class="row"><h2>Misión diaria</h2><span class="pill">ROTATIVA</span></div><div id="mission" class="mission">Cargando misión…</div><button class="primary wide" id="claim">Completar misión</button><p class="muted" id="missionNote">Las misiones se renuevan cada día. Descansar también cuenta.</p></div>
  <div class="card"><h2>Estado de entrenamiento</h2><p id="recoverySummary" class="muted">Registra tus sesiones para ajustar la recuperación.</p><button data-jump="recovery">Revisar recuperación</button></div>
+ <div class="card"><h2>Último registro semanal</h2><p id="weeklySummary" class="muted">Aún no hay datos semanales.</p><button data-jump="weekly">Abrir registro semanal</button></div>
 </section>
 <section id="train" class="section">
- <div class="card"><h2>Rutina adaptable</h2><p class="muted">Elige cómo te sientes hoy. Si estás muy cansado, descansa o elige una sesión suave.</p>
- <label class="muted">Energía </label><select id="energy"><option value="normal">Normal</option><option value="low">Baja</option><option value="high">Alta</option></select>
- <label class="muted">Enfoque </label><select id="focus"><option value="full">Cuerpo completo</option><option value="upper">Tren superior</option><option value="core">Core</option></select>
+ <div class="card"><h2>Rutina adaptable</h2><p class="muted">Selecciona tu energía y enfoque. Las propuestas son orientativas: prioriza técnica limpia y para si aparece dolor.</p>
+ <div class="row"><div class="field"><label class="muted" for="energy">Energía</label><select id="energy"><option value="normal">Normal</option><option value="low">Baja</option><option value="high">Alta</option></select></div>
+ <div class="field"><label class="muted" for="focus">Enfoque</label><select id="focus"><option value="full">Cuerpo completo</option><option value="push">Empuje</option><option value="pull">Tirón</option><option value="legs">Piernas</option><option value="core">Core</option><option value="mobility">Movilidad</option></select></div></div>
  <div id="routine"></div></div>
 </section>
-<section id="records" class="section"><div class="card"><h2>Registrar marca</h2><p class="muted">Guarda repeticiones limpias. La sugerencia usa tu último registro.</p>
- <div class="row"><select id="exercise"><option>Flexiones</option><option>Sentadillas</option><option>Plancha (segundos)</option><option>Remo invertido</option></select><input id="reps" type="number" min="1" placeholder="Reps"></div><p><button class="primary" id="saveRecord">Guardar marca</button></p><div id="suggestion" class="muted"></div><div id="recordList"></div></div></section>
-<section id="recovery" class="section"><div class="card"><h2>Recuperación</h2><p id="recoveryText" class="muted"></p><p class="muted">Alterna grupos musculares y deja tiempo para recuperarte. Dolor agudo, mareos o fatiga inusual son señales para detener la sesión y pedir ayuda.</p><button id="restDay">Registrar día de descanso</button></div></section>
-<footer>CALISTHENICS · Tu progreso, a tu ritmo.</footer>
+<section id="records" class="section"><div class="card"><h2>Marcas y progresión</h2><p class="muted">Registra series y repeticiones realizadas con buena técnica. El sistema conserva tus marcas anteriores y sugiere el siguiente paso con prudencia.</p>
+ <div class="grid"><div class="field"><label class="muted">Ejercicio</label><select id="exercise"></select></div><div class="field"><label class="muted">Series</label><input id="sets" type="number" min="1" max="6" value="2"></div><div class="field"><label class="muted">Reps o segundos por serie</label><input id="reps" type="number" min="1" max="300" placeholder="Ej. 8"></div></div>
+ <p><button class="primary" id="saveRecord">Guardar marca</button></p><div id="suggestion" class="notice">Selecciona un ejercicio para ver tu progreso.</div><h3>Historial</h3><div id="recordList"></div></div></section>
+<section id="weekly" class="section">
+ <div class="card"><h2>Registro semanal</h2><p class="muted">Opcional. Guarda una medición por semana para tener un historial personal. No se usa para calcular tu nivel, tus calorías ni cuánto debes entrenar.</p>
+ <div class="grid"><div class="field"><label class="muted" for="weight">Peso (kg)</label><input id="weight" type="number" min="20" max="300" step="0.1" placeholder="Opcional"></div><div class="field"><label class="muted" for="height">Altura (cm)</label><input id="height" type="number" min="100" max="230" step="0.1" placeholder="Opcional"></div></div>
+ <p class="small muted">Puedes registrar uno, ambos o ninguno. La altura puede cambiar lentamente durante el crecimiento, así que no es necesario medirla cada semana.</p>
+ <button class="primary wide" id="saveWeekly">Guardar registro de esta semana</button><h3>Historial semanal</h3><div id="weeklyHistory"></div></div>
+</section>
+<section id="recovery" class="section"><div class="card"><h2>Recuperación</h2><p id="recoveryText" class="muted"></p><p class="notice">No necesitas entrenar todos los días. Alterna grupos musculares, duerme lo suficiente y deja que el cuerpo se recupere. Si estás agotado, enfermo o tienes dolor, elige descanso.</p><button id="restDay">Registrar día de descanso</button></div></section>
+<footer>CALISTHENICS · Progreso constante, técnica primero.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const load=()=>{try{return JSON.parse(localStorage.getItem('calisthenicsData'))||{xp:0,sessions:0,records:[],lastSession:null,missionDay:'',missionDone:false,restDay:null}}catch(e){return {xp:0,sessions:0,records:[]}}};
+const defaults={xp:0,sessions:0,records:[],lastSession:null,missionDay:'',missionDone:false,restDay:null,weekly:[]};
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('calisthenicsData')||'{}')}}catch(e){return {...defaults}}}
 let data=load();
 const save=()=>localStorage.setItem('calisthenicsData',JSON.stringify(data));
-const missions=[['Completa una sesión breve de movilidad',20],['Registra una marca personal de entrenamiento',25],['Haz una sesión de técnica controlada',25],['Dedica unos minutos a movilidad y recuperación',20],['Completa una rutina adaptada a tu energía',30]];
+const catalog=[
+{name:'Flexiones',group:'push',unit:'reps',levels:['Flexiones inclinadas','Flexiones con rodillas apoyadas','Flexiones clásicas','Flexiones con pausa']},
+{name:'Flexiones inclinadas',group:'push',unit:'reps',levels:['Flexiones en pared','Flexiones en superficie alta','Flexiones en superficie baja']},
+{name:'Pike push-up',group:'push',unit:'reps',levels:['Pike push-up con manos elevadas','Pike push-up parcial','Pike push-up']},
+{name:'Fondos entre apoyos',group:'push',unit:'reps',levels:['Flexiones cerradas','Fondos asistidos seguros']},
+{name:'Remo invertido',group:'pull',unit:'reps',levels:['Remo con banda','Remo invertido con apoyo alto seguro','Remo invertido']},
+{name:'Curl con banda',group:'pull',unit:'reps',levels:['Curl con banda ligera','Curl con banda media']},
+{name:'Superman',group:'pull',unit:'reps',levels:['Superman alternado','Superman sostenido']},
+{name:'Sentadillas',group:'legs',unit:'reps',levels:['Sentarse y levantarse de una silla','Sentadilla parcial','Sentadilla clásica','Sentadilla con pausa']},
+{name:'Zancadas atrás',group:'legs',unit:'reps',levels:['Zancada asistida','Zancada atrás','Zancada alternada']},
+{name:'Puente de glúteos',group:'legs',unit:'reps',levels:['Puente de glúteos','Puente con pausa','Puente a una pierna asistido']},
+{name:'Elevación de talones',group:'legs',unit:'reps',levels:['Elevación bilateral','Elevación con pausa']},
+{name:'Plancha',group:'core',unit:'seconds',levels:['Plancha con rodillas','Plancha clásica','Plancha con toque de hombros']},
+{name:'Dead bug',group:'core',unit:'reps',levels:['Dead bug básico','Dead bug alternado lento']},
+{name:'Bird dog',group:'core',unit:'reps',levels:['Bird dog básico','Bird dog con pausa']},
+{name:'Plancha lateral',group:'core',unit:'seconds',levels:['Plancha lateral con rodillas','Plancha lateral clásica']},
+{name:'Movilidad de hombros',group:'mobility',unit:'seconds',levels:['Círculos de hombros suaves','Movilidad controlada de hombros']},
+{name:'Movilidad de cadera',group:'mobility',unit:'seconds',levels:['Movilidad suave de cadera','Secuencia de movilidad de cadera']},
+{name:'Gato-vaca',group:'mobility',unit:'reps',levels:['Gato-vaca controlado']}
+];
+const routineSets={
+full:['Flexiones','Remo invertido','Sentadillas','Puente de glúteos','Dead bug'],
+push:['Flexiones','Pike push-up'],
+pull:['Remo invertido','Curl con banda','Superman'],
+legs:['Sentadillas','Zancadas atrás','Puente de glúteos','Elevación de talones'],
+core:['Plancha','Dead bug','Bird dog','Plancha lateral'],
+mobility:['Movilidad de hombros','Movilidad de cadera','Gato-vaca']
+};
+const missions=[['Haz una breve secuencia de movilidad',15],['Registra una marca con técnica controlada',20],['Revisa tu recuperación y elige una sesión adecuada',15],['Completa una sesión suave o de movilidad',20],['Anota cómo te sentiste después de entrenar',15],['Dedica tiempo a descansar y recuperarte',20]];
 function dayKey(){return new Date().toLocaleDateString('en-CA')}
-function dailyMission(){let d=dayKey();if(data.missionDay!==d){data.missionDay=d;data.missionDone=false;save()}return missions[Math.abs([...d].reduce((a,c)=>a+c.charCodeAt(0),0))%missions.length]}
+function weekKey(){let d=new Date(), day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString('en-CA')}
+function dailyMission(){let d=dayKey();if(data.missionDay!==d){data.missionDay=d;data.missionDone=false;save()}let n=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);return missions[n%missions.length]}
+function exerciseOptions(){ $('exercise').innerHTML=catalog.map(x=>'<option value="'+x.name+'">'+x.name+'</option>').join('')}
+function lastFor(name){return data.records.filter(r=>r.name===name).slice(-1)[0]}
+function progression(name){let ex=catalog.find(x=>x.name===name), recs=data.records.filter(r=>r.name===name);if(!recs.length)return 'Sin marcas anteriores. Empieza con una variante cómoda y pocas repeticiones limpias.';
+ let last=recs[recs.length-1], streak=0;for(let i=recs.length-1;i>=0;i--){if(recs[i].sets>=2&&recs[i].reps>=8)streak++;else break}
+ if(ex && streak>=2 && ex.levels.length>1)return 'Has registrado dos sesiones sólidas. Puedes probar la siguiente variante de la lista de progresión, sin aumentar todo a la vez: '+ex.levels[Math.min(streak-1,ex.levels.length-1)]+'.';
+ if(last.reps>=12 && last.sets>=2)return 'Tu última marca fue '+last.sets+' series de '+last.reps+'. Si la técnica fue cómoda en más de una sesión, prueba una variante un poco más difícil o conserva el nivel y mejora el control.';
+ return 'Última marca: '+last.sets+' × '+last.reps+'. Consolida esta técnica primero. No hace falta subir repeticiones en cada sesión.'}
 function render(){
- let level=Math.floor(data.xp/100)+1, progress=data.xp%100;
+ let level=Math.floor(data.xp/100)+1,progress=data.xp%100;
  $('level').textContent=level;$('xp').textContent=data.xp;$('sessions').textContent=data.sessions;$('xpbar').style.width=progress+'%';$('nextxp').textContent=(100-progress)+' XP para el siguiente nivel';$('rank').textContent=level>=20?'RANGO A · AVANZADO':level>=10?'RANGO B · DISCIPLINADO':level>=5?'RANGO C · EN ASCENSO':'RANGO E · INICIADO';
- let m=dailyMission();$('mission').textContent=m[0]+' · '+m[1]+' XP';$('claim').disabled=data.missionDone;$('claim').textContent=data.missionDone?'Misión completada':'Completar misión';$('missionNote').textContent=data.missionDone?'Recompensa reclamada. Vuelve mañana.':'Una misión diaria, sin obligación de entrenar si necesitas descansar.';
+ let m=dailyMission();$('mission').textContent=m[0]+' · '+m[1]+' XP';$('claim').disabled=data.missionDone;$('claim').textContent=data.missionDone?'Misión completada':'Completar misión';$('missionNote').textContent=data.missionDone?'Recompensa reclamada. Vuelve mañana.':'Puedes elegir descanso si lo necesitas; no pierdes progreso por descansar.';
  let days=data.lastSession?Math.floor((Date.now()-data.lastSession)/86400000):null;
- let summary=days===null?'Aún no hay sesiones registradas.':days===0?'Entrenaste hoy. Prioriza recuperación antes de repetir el mismo esfuerzo.':days===1?'Ha pasado un día desde tu última sesión. Evalúa cómo te sientes.':'Han pasado '+days+' días desde tu última sesión. Puedes retomar progresivamente.';
+ let summary=days===null?'Aún no hay sesiones registradas.':days===0?'Entrenaste hoy. Deja recuperar los músculos trabajados.':days===1?'Ha pasado un día desde tu última sesión. Comprueba cómo te sientes antes de repetir el mismo grupo.':'Han pasado '+days+' días desde tu última sesión. Retoma de forma gradual.';
  $('recoverySummary').textContent=summary;$('recoveryText').textContent=summary;
- renderRoutine();renderRecords();
+ let wk=data.weekly.slice(-1)[0];$('weeklySummary').textContent=wk?'Último registro ('+wk.week+'): '+(wk.weight?wk.weight+' kg':'peso no registrado')+' · '+(wk.height?wk.height+' cm':'altura no registrada'):'Aún no hay datos semanales.';
+ renderRoutine();renderRecords();renderWeekly();
 }
 function renderRoutine(){
- let focus=$('focus').value, energy=$('energy').value;
- let sets=energy==='low'?1:energy==='high'?3:2;
- let plans={full:[['Flexiones',6],['Sentadillas',10],['Plancha',15]],upper:[['Flexiones',6],['Remo invertido (solo si es seguro)',5]],core:[['Plancha',15],['Dead bug',8]]};
- let items=plans[focus];$('routine').innerHTML='<p class="muted">'+sets+' series orientativas. Descansa entre series y detente si pierdes la técnica.</p>'+items.map(x=>'<div class="exercise"><b>'+x[0]+'</b><div class="muted">'+(x[1]*sets)+' repeticiones/segundos totales aproximados</div></div>').join('')+'<button class="primary wide" id="finishSession">Registrar sesión completada</button>';
+ let focus=$('focus').value,energy=$('energy').value, names=routineSets[focus], sets=energy==='low'?1:energy==='high'?2:2;
+ if(energy==='low'){$('routine').innerHTML='<p class="notice">Energía baja: hoy se recomienda descanso o movilidad suave. No es necesario completar una rutina intensa.</p><button class="wide" id="gentle">Mostrar movilidad suave</button>'; $('gentle').onclick=()=>{$('focus').value='mobility';renderRoutine()};return}
+ $('routine').innerHTML='<p class="muted">'+sets+' series orientativas por ejercicio. Descansa lo necesario y termina cada serie antes de perder la técnica.</p>'+names.map(name=>{let ex=catalog.find(x=>x.name===name);return '<div class="exercise"><b>'+name+'</b><small>'+ex.levels[0]+' · '+(ex.unit==='seconds'?'15–25 segundos':'6–10 repeticiones')+' por serie como punto de partida</small></div>'}).join('')+'<button class="primary wide" id="finishSession">Registrar sesión completada</button>';
  $('finishSession').onclick=()=>{data.sessions++;data.xp+=20;data.lastSession=Date.now();save();render();alert('Sesión registrada: +20 XP')};
 }
 function renderRecords(){
- $('recordList').innerHTML=data.records.slice(-8).reverse().map(r=>'<div class="exercise"><b>'+r.name+'</b> · '+r.reps+' · <span class="muted">'+r.date+'</span></div>').join('')||'<p class="muted">Todavía no hay marcas guardadas.</p>';
- let name=$('exercise').value,prev=data.records.filter(r=>r.name===name).at(-1);$('suggestion').textContent=prev?'Último registro: '+prev.reps+'. Intenta mantener la técnica antes de aumentar.':'Sin marcas previas para este ejercicio.';
+ let name=$('exercise').value;$('suggestion').textContent=progression(name);
+ $('recordList').innerHTML=data.records.slice(-12).reverse().map(r=>'<div class="history-item"><b>'+r.name+'</b> · '+r.sets+' × '+r.reps+' '+(r.unit==='seconds'?'s':'reps')+' <span class="muted">· '+r.date+'</span></div>').join('')||'<p class="muted">Todavía no hay marcas guardadas.</p>';
+}
+function renderWeekly(){
+ $('weeklyHistory').innerHTML=data.weekly.slice().reverse().map(w=>'<div class="history-item"><b>Semana del '+w.week+'</b><div class="muted">'+(w.weight?w.weight+' kg':'Peso no registrado')+' · '+(w.height?w.height+' cm':'Altura no registrada')+'</div></div>').join('')||'<p class="muted">No hay registros todavía.</p>';
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.jump+'"]').click());
 $('claim').onclick=()=>{if(!data.missionDone){data.xp+=dailyMission()[1];data.missionDone=true;save();render()}};
 $('energy').onchange=renderRoutine;$('focus').onchange=renderRoutine;$('exercise').onchange=renderRecords;
-$('saveRecord').onclick=()=>{let n=Number($('reps').value);if(!n||n<1)return alert('Introduce un valor válido.');data.records.push({name:$('exercise').value,reps:n,date:new Date().toLocaleDateString('es-CL')});data.xp+=5;save();$('reps').value='';render();};
+$('saveRecord').onclick=()=>{let sets=Number($('sets').value),reps=Number($('reps').value),name=$('exercise').value;if(!sets||sets<1||sets>6||!reps||reps<1||reps>300)return alert('Introduce series y repeticiones válidas.');let ex=catalog.find(x=>x.name===name);data.records.push({name,sets,reps,unit:ex.unit,date:new Date().toLocaleDateString('es-CL')});data.xp+=5;save();$('reps').value='';render()};
+$('saveWeekly').onclick=()=>{let w=$('weight').value?Number($('weight').value):null,h=$('height').value?Number($('height').value):null;if(!w&&!h)return alert('Introduce al menos un dato o cancela el registro.');if((w&&(w<20||w>300))||(h&&(h<100||h>230)))return alert('Revisa los valores introducidos.');let key=weekKey(),old=data.weekly.findIndex(x=>x.week===key),entry={week:key,weight:w,height:h};if(old>=0)data.weekly[old]=entry;else data.weekly.push(entry);save();$('weight').value='';$('height').value='';render();alert('Registro semanal guardado.')};
 $('restDay').onclick=()=>{data.restDay=dayKey();save();$('recoveryText').textContent='Día de descanso registrado. Recuperarse también forma parte del progreso.';};
-render();
+exerciseOptions();render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
